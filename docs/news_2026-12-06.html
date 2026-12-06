@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>카카오페이손해보험 뉴스 브리핑 - 2026년 12월 06일</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg:#f5f6f8; --white:#ffffff; --border:#e8eaed;
+    --text:#1d1d1f; --text2:#6e6e73; --text3:#aeaeb2;
+    --accent:#1d6ce0; --accent-bg:#eef4fd; --accent-border:#c5d9f5;
+    --hot:#e8453c; --hot-bg:#fef2f1;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text)}
+
+.app{height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.hdr{padding:16px 24px;background:var(--white);border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:8px}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;background:#fee500;border-radius:7px;
+       display:flex;align-items:center;justify-content:center;font-size:16px}
+.hdr h1{font-size:16px;font-weight:700}
+.hdr-r{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text2)}
+.period{background:#f8f4e8;border:1px solid #e8dfc0;color:#8b7a3c;
+         padding:3px 10px;border-radius:14px;font-size:11px;
+         font-family:'JetBrains Mono',monospace;font-weight:500}
+.stat-n{color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px}
+
+/* Main */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* Left panel */
+.left{width:380px;min-width:320px;border-right:1px solid var(--border);
+       background:var(--white);display:flex;flex-direction:column;flex-shrink:0}
+.left-title{padding:14px 20px 10px;font-size:12px;font-weight:600;color:var(--text3);
+             text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);flex-shrink:0}
+.topic-list{flex:1;overflow-y:auto}
+
+.topic-item{padding:14px 20px;border-bottom:1px solid #f2f3f5;cursor:pointer;
+             transition:background .1s;display:flex;align-items:flex-start;gap:12px}
+.topic-item:hover{background:#fafbfc}
+.topic-item.active{background:var(--accent-bg);border-left:3px solid var(--accent)}
+
+.topic-count{flex-shrink:0;min-width:32px;height:22px;display:flex;align-items:center;
+              justify-content:center;border-radius:6px;font-size:11px;font-weight:700;margin-top:1px}
+.topic-count.multi{background:var(--accent);color:#fff}
+.topic-count.hot{background:var(--hot);color:#fff}
+.topic-count.single{background:#f0f0f2;color:var(--text2)}
+
+.topic-info{flex:1;min-width:0}
+.topic-name{font-size:13px;font-weight:500;line-height:1.5;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topic-sources{font-size:11px;color:var(--text3);margin-top:3px;
+                white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Right panel */
+.right{flex:1;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.right-empty{flex:1;display:flex;align-items:center;justify-content:center;
+              color:var(--text3);font-size:14px;flex-direction:column;gap:8px}
+.right-empty-icon{font-size:36px;opacity:.4}
+
+.right-header{padding:18px 24px 14px;background:var(--white);
+               border-bottom:1px solid var(--border);flex-shrink:0}
+.right-topic{font-size:16px;font-weight:700;color:var(--accent)}
+.right-count{font-size:12px;color:var(--text2);margin-top:3px}
+
+.article-list{flex:1;overflow-y:auto;padding:8px 0}
+.article-row{display:block;text-decoration:none;color:inherit;padding:14px 24px;
+              margin:0 12px 6px;background:var(--white);border-radius:10px;
+              border:1px solid var(--border);transition:all .15s}
+.article-row:hover{border-color:var(--accent-border);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.article-row:hover .a-title{color:var(--accent)}
+
+.a-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.a-origin{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff}
+.a-origin.구글뉴스{background:#4285f4}.a-origin.네이버{background:#03c75a}.a-origin.전문매체{background:#f09000}
+.a-source{font-size:11px;color:var(--text2)}
+.a-date{font-size:11px;color:var(--text3);margin-left:auto}
+.a-title{font-size:14px;line-height:1.55;transition:color .12s}
+.a-arrow{opacity:0;margin-left:3px;font-size:11px;transition:opacity .12s}
+.article-row:hover .a-arrow{opacity:1}
+
+/* Empty state */
+.empty-full{flex:1;display:flex;align-items:center;justify-content:center;
+             color:var(--text3);font-size:14px;flex-direction:column;gap:8px}
+.empty-full-icon{font-size:44px}
+
+/* Mobile */
+@media(max-width:768px){
+    .main{flex-direction:column}
+    .left{width:100%;min-width:auto;border-right:none;border-bottom:1px solid var(--border);max-height:45vh}
+    .right{max-height:55vh}
+    .hdr{padding:12px 14px}
+    .hdr h1{font-size:14px}
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d0d0d4;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+    <header class="hdr">
+        <div class="hdr-l">
+            <div class="logo">📰</div>
+            <h1>카카오페이손해보험 뉴스 브리핑</h1>
+        </div>
+        <div class="hdr-r">
+            <span class="period">2026.12.06 08:00 ~ 2026.12.07 07:59</span>
+            <span><span class="stat-n">26</span> 기사</span>
+            <span><span class="stat-n">20</span> 토픽</span>
+        </div>
+    </header>
+
+    
+
+    <div class="main" >
+        <div class="left">
+            <div class="left-title">토픽 목록</div>
+            <div class="topic-list" id="topicList"></div>
+        </div>
+        <div class="right" id="rightPanel">
+            <div class="right-empty">
+                <div class="right-empty-icon">←</div>
+                <div>왼쪽 토픽을 선택하세요</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const D=[{"topic": "불법거래 적발", "count": 4, "articles": [{"title": "금감원·경기도특사경, 대부중개사이트 점검…등록증 위조·DB 불법거래 적발 - 뉴시스", "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBlYndfMUgzSEJWOE1OV2dOZWY1bXk5TThfeXBra3hXalhZN3dtYnVtRTNwYnd5TDB3cG1QT2VQbDVWTjhCQ2tRcURTYzRneW9lYTlGSHBwNlVlbTBaSFB5WdIBeEFVX3lxTE9GYXdtNS1iOEZjbVBBSXNtQUhqMmlxOWNhLUQwNHBwanBfTE1nUmhYa1BfXy1wY09sTVp5SFhROW4wSFA0ZEFteFc0cThNdkdlRVhKQjFHbzRaLWZxZmkycEQzejBnbm1welM1eldxQVdjbm5WQWJneg?oc=5", "source": "뉴시스", "date": "2026-12-06 12:00", "origin": "구글뉴스"}, {"title": "금감원, 대부중개사이트 점검서 &#39;개인정보 불법거래&#39; 적발 - 이데일리", "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOeHdHNkN1TnBhX1ZHNmx4UmNPREJVYzVVa2pCRWliYkV1Y0UyOVAzSDRabWRkVnFya3BMT3NEa0dIc0hKOXlNTkRpT19JUXd0bnBBZExCR21mZ0lVbDB1R2NRelJlaEhOQVFGd0U4dGhmRnNYYjdQZ1lJLUJRNGpLcA?oc=5", "source": "이데일리", "date": "2026-12-06 12:00", "origin": "구글뉴스"}, {"title": "대부중개사이트서 등록증 위조·개인정보 불법거래 적발 - 매일경제 마켓", "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0yUndMUmFxcUlxaC1iazNDNk5kNWljSFp1SUpyaVJRVm4xV2xZamFjbEFoZVBpU3dUY3JPTEJNUUtxNk1iQVM5Wmg4V0xkYnQtZUE?oc=5", "source": "매일경제 마켓", "date": "2026-12-06 12:00", "origin": "구글뉴스"}, {"title": "대출 문의했더니 개인정보 불법거래…금감원, 대부중개사이트 위법행위 적발 - 아주경제", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE90MnN4NzJVdjkzVDNaSG5ua2pFWTBTUUNDOTltXy1vNk81WTVLMUZvVDhPYll3MjZ1Wi1GXzVON2hfM1d4NFBTVmRyUHlCLTBqZi1qZlVxM09lUdIBWEFVX3lxTE43VER0cFpqSGVUZEdDSlZQYzZKYmhOZXk3WVA2YnduVzdhYjJEckpINFRibkJTOGU5cnpvNThkd1NtbWUzT3pZZWtoV2E0d2JEblVYNU9IaHI?oc=5", "source": "아주경제", "date": "2026-12-06 12:00", "origin": "구글뉴스"}]}, {"topic": "4 반도체 한은", "count": 2, "articles": [{"title": "한은 ‘4%대 성장’ 전망에도 글로벌 IB 시각차…반도체 내수 파급 효과 변수 - 산경투데이", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1adVNfZFpxNUpFek5JdVdWX2xwZ1J4dXVUa2JxTmRpTXhHbXJ2SzNnbHNaaDljSjVDR21JNXh0RW41b1lOX05JYk5BSWlpUkRndmhGU0dWeHdXanFzSTVDQVQ4d3BtZExWWFZyOFdwNHPSAXRBVV95cUxOVTlZQ1J0cXkwaXdDVk02T09odlE3TlBlM1dFUHVIcHdPRDBJVkEtMnozRVlqaV9CREVRQ196amtGQ0wxSmRHMjFMVzhVdFhfWmV5OTh0UHowSldXOUxSV1hmWGRXZmthQS0yczA1UmE3VjFsNA?oc=5", "source": "산경투데이", "date": "2026-12-06 10:08", "origin": "구글뉴스"}, {"title": "[N2 포커스] 한은 4.1% vs 노무라 2.9%...반도체 호황, 국민 체감경제 살릴까 - 뉴스투데이", "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9qNlh1X3FsQmlXUnZvSXJKZmNGVV94alZlaGpvTWlmalNYRTllcHNJemxJbWNyZnBhOHN6Qkp2eVRSUU9Za2pjS0xaa2dtdUdqUDlLdUtGYWJUSDVuQkE?oc=5", "source": "뉴스투데이", "date": "2026-12-06 10:20", "origin": "구글뉴스"}]}, {"topic": "1 2 4 9 내년", "count": 2, "articles": [{"title": "한은 4.1%·노무라 2.9%… 엇갈리는 내년 韓 성장률 전망 - Chosunbiz", "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOYlJId1JmQVFOeWNRTHd0Q0ZLZGV6TEZVQ2tIelczLWtCTzVTZXBtYlBjOFp5TllUaXdDWGpoVkJrU0NmZGFfdDVndEJaV1kwc1pYaFpRNXB3STlRV0VsWThrY2REZ0xxUy1mZUdQTDlPUXBkWmNaRVhtUXhPbHF1YzUtWlJYQdIBmgFBVV95cUxNaUV5VGIxbXZmbWdhQWFzUWlPYl9WMjhHczBPX1paU0JKZDdISmFlMkNWUUQzeDFZVHlveVZGSVNMVnJnOGdfMXFzY2g5ZGExY1FDWEUwREJINXFyVkZuWnhWOVJiQWc2MGNTUExLM3Z6YmpzUEdFNHdwM1Fpa3Z1TFk0Y1JKSWFRQmhIWC1PYXM2SVhHbU1QMUpn?oc=5", "source": "Chosunbiz", "date": "2026-12-06 11:52", "origin": "구글뉴스"}, {"title": "반도체 호황, 소비까지 살릴까…내년 성장률 한은 4.1%·노무라 2.9% - 부산일보", "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1PRDhUY2xiSl8yMDRhSVl1LUpabW9rc2xMMzBhdlBNbEtDV2tUQ1RCR1lWX0Zpc0ktc2xzVy1KMmVhbG5UWnRlekp4YVpLZi05UWQybDJyOXBPN21CZGVjeW1qYmtZQmFyb0ozWDRINTFXTzI0?oc=5", "source": "부산일보", "date": "2026-12-06 11:46", "origin": "구글뉴스"}]}, {"topic": "누수 모니모 보장 삼성화재 전용", "count": 2, "articles": [{"title": "삼성화재, 모니모 전용 주택보험 누수 보장 최대 1천만원 - PRESS9", "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE00cElCTE1KRnZDWTFYVW5FTnkxLTJSeHBUMkV6V1Q5dERpZ2NOOVRBSm54SDdmYW5ZSmpSVE1OWmhYUHZZUzdlbWc0YXpnNVpoRnNhcDZaNzdXMVBMZFFmSXRDMlU?oc=5", "source": "PRESS9", "date": "2026-12-06 09:46", "origin": "구글뉴스"}, {"title": "삼성화재, 아파트 누수 보장 두 배로…모니모 전용 주택보험 차별화 - 미래경제", "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB0VXJwczI2RmpPTVFwRXIySWxBVHdiZzRXU1YyU3BZcHRKOERfVE1GNGQwanNaaVMyRTNJdG5FSUdSOVRXUW54VmhaS0x3MHhFN25CLThXWndpYnpVOUxfWHA3MzZiUXF4aU1TRw?oc=5", "source": "미래경제", "date": "2026-12-06 10:50", "origin": "구글뉴스"}]}, {"topic": "독감보험금 4초 만에 지급···AI가 바꾸는 보험금 청구 경쟁", "count": 1, "articles": [{"title": "독감보험금 4초 만에 지급···AI가 바꾸는 보험금 청구 경쟁 - 뉴스웨이", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB4ZDhOYW5tT1pnX3B6Z0R4SXVFRlI0dTUwYjRYWEF2WUtVTDRhOER3My1hZkpERFBxUjRmS3BuTEgwdVRPMEswdWhlVzFsMW9FQ3BRT1J3X2dFRTFTakctNnNCQWdocGsydGc?oc=5", "source": "뉴스웨이", "date": "2026-12-06 11:32", "origin": "구글뉴스"}]}, {"topic": "[IT돋보기] 네이버·카카오도 전열 정비⋯AI 비서 주도권 경쟁 격화", "count": 1, "articles": [{"title": "[IT돋보기] 네이버·카카오도 전열 정비⋯AI 비서 주도권 경쟁 격화 - 아이뉴스24", "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBlUXktcDVtMXE0U2J4azhIaGFlYTFJS2F3LTBQNm9pNkFmZGtuOEtqTFBEdGNybnI4bmFrblZLLUtNVU9RckRWS3M0bw?oc=5", "source": "아이뉴스24", "date": "2026-12-06 08:00", "origin": "구글뉴스"}]}, {"topic": "카카오모빌리티 美 상장에 반대한 카카오, 1조5000억원대 국제중재 직면", "count": 1, "articles": [{"title": "카카오모빌리티 美 상장에 반대한 카카오, 1조5000억원대 국제중재 직면 - 더퍼블릭", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5UajM0eVd6R0FOYTJmV00zdU5md19JemZ0a3M0UDF0T3h3SW4wcXJ2YTcyYzNjVmFZVVpSNFhjUjFFSy1BT05jWmpUdVBNWDU3OTdHeEd0TTJPSzlrT2E0bF9fOFpnZFV3cXRr0gFvQVVfeXFMT0Y1U0JqMm5LV24wNkVSTTdmRWFaU2xWaV81MUdLRWVqZjY2cjVrUHlCNUlvcHBXRDVneHFlVnROZnhON19tMk81M3d5LXZWVTZUcEw2eVZoQU5OczhZVTJSalk0YVVsaU9JdEw2ODZF?oc=5", "source": "더퍼블릭", "date": "2026-12-06 08:49", "origin": "구글뉴스"}]}, {"topic": "KB손해보험, 5개 지역 어르신 146명에 금융범죄 예방·디지털 교육", "count": 1, "articles": [{"title": "KB손해보험, 5개 지역 어르신 146명에 금융범죄 예방·디지털 교육 - 비즈월드", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE13ZURVeVpZclhIazZXMjRFTDZDQ3ZWQ25BTW5WVmxKdEJFZmpvLXVoUjZXVWo2c19wR3BXS3hBc1dmZ3BCaEFYRWRwTmtfaUVaZFp5OFVCaXhjUEFNWnhXektCazVQcXprdXNr?oc=5", "source": "비즈월드", "date": "2026-12-06 11:33", "origin": "구글뉴스"}]}, {"topic": "한화손해보험 괴산대리점 김무현 대표, 칠성면에 성금 100만원 기탁", "count": 1, "articles": [{"title": "한화손해보험 괴산대리점 김무현 대표, 칠성면에 성금 100만원 기탁 - 내외뉴스통신", "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5RMUlwSXlVSGV3SnlFTUh5dVdQaVBHOThVQnRYN19FYjFsX3hMYkhxRVpxSEtHQWJGaFV4MWtWR3YxbHRiSGRQTmVqb3pmanBJaEpFRVRhMUdiaXNkWWo2QVZtRm56cU1EeVl0YtIBcEFVX3lxTE1aT3NaMmhzRDl1SE9FTm9ocGdrR1pCb28tOU9HT1lQVzNWOTh4aXpaTngzdjA5anVIeEtFdzB3VWk3R0lHLS1zTWU3bG5UOFp3WHhWYW1sNUZZank4MXNtNkFRbDRfbzNJeVVvYzBOZkw?oc=5", "source": "내외뉴스통신", "date": "2026-12-06 08:22", "origin": "구글뉴스"}]}, {"topic": "마라톤 뛰면 보험료 할인⋯중국·대만·홍콩의 보험 혁신", "count": 1, "articles": [{"title": "마라톤 뛰면 보험료 할인⋯중국·대만·홍콩의 보험 혁신 - 아이뉴스24", "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFA1NTAwTnNxQmJVUmtTQVhXTkJYaFlaRUpsMDc5clNicWN5bzIxUEM3Tm5uUVI2NmRxNGRGZ0NldGJlb2JtRWlMWQ?oc=5", "source": "아이뉴스24", "date": "2026-12-06 12:00", "origin": "구글뉴스"}]}, {"topic": "‘1사1부대’ 금융교육 첫발…금감원 지방지원부터 군부대 매칭", "count": 1, "articles": [{"title": "‘1사1부대’ 금융교육 첫발…금감원 지방지원부터 군부대 매칭 - 헤럴드경제", "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9JVTlDVGM1Tm9zNU9nQ1RaaS1OOUVfU1drd09naWNpRGstTmxFaW1odGZpUFdRMmZoWFF2TlJOemNhTktpR21lUWMxaVRrWjlyNTJXLXhB?oc=5", "source": "헤럴드경제", "date": "2026-12-06 11:50", "origin": "구글뉴스"}]}, {"topic": "금감원, 회계법인·감사반 회계현안 설명회", "count": 1, "articles": [{"title": "금감원, 회계법인·감사반 회계현안 설명회 - 전파신문", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBrdDJQMm9vVG9LTVRCdUFFNkpMTjJJUnQyY3RZS0VPZ1BzbjBtLTBTMnFRUFhFS0Y4STJJWHphNW5aMjNtcXd0VXdKUVF5UU1zaDN6V2NqSVZtUFo1VlNwZ2g0SGxYb1lkaUE?oc=5", "source": "전파신문", "date": "2026-12-06 09:20", "origin": "구글뉴스"}]}, {"topic": "금융위, 거래 적은 가상자산사업자 &#39;100% 콜드월렛&#39; 요구", "count": 1, "articles": [{"title": "금융위, 거래 적은 가상자산사업자 &#39;100% 콜드월렛&#39; 요구 - 파이낸셜포스트", "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBTbXEyM0RueUdZRHlKeDc0NHNaMjBoODg2SENhaHFETHZJV2ZFT1hxSDdaRkF3aEJIZmthYXl1Q1Z4WEtjcTVRYUNWd2MyWlN3VTQxOS1EMzJrT2gwZml6QVJqbVpzb1RvN2RlQmpMLTZDenNC?oc=5", "source": "파이낸셜포스트", "date": "2026-12-06 09:03", "origin": "구글뉴스"}]}, {"topic": "‘공격적 구조조정 전문가’ 김용범 메리츠 부회장, 특정 인맥으로 자본시장 개혁 추진 논란", "count": 1, "articles": [{"title": "‘공격적 구조조정 전문가’ 김용범 메리츠 부회장, 특정 인맥으로 자본시장 개혁 추진 논란 - 조선일보", "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQdlpxZUQtR3huQlVzT0xnb2U1T1c1NWtEcEpfQ1BDaTlYbGF2d1NIeFE0STJLelcxUVAzRlpaRW1sbmp5NExVbzRnaUpTeDNKTGVyNFlPdjYxN0E2X084TWx5d1V2TXlVQkNxNXVCTmVSQWU5dzM1eU5VVzMyTUIxSm5rSms3bjlKcnFR?oc=5", "source": "조선일보", "date": "2026-12-06 09:45", "origin": "구글뉴스"}]}, {"topic": "미 연준 &#39;빅스텝&#39;?…한은 긴축 시계 빨라질까", "count": 1, "articles": [{"title": "미 연준 &#39;빅스텝&#39;?…한은 긴축 시계 빨라질까 - 비즈워치", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBUUGhrYnJIMXI5ZUJjamtyLXBieWVLTmZfZjdWN2dZMVZGYnM4cHNSYzNOOXc3YUtLQ2ZaT3hDRFJSZG9hUGRKOHhibUFBbXQ1Tlk5bi1YUU1ySXF5NXhWdkRqR2hwWlp5aHFj?oc=5", "source": "비즈워치", "date": "2026-12-06 11:00", "origin": "구글뉴스"}]}, {"topic": "[금융권 말말말] 신현송 &quot;기후리스크, 더 이상 지평선 너머의 먼일 아냐&quot;", "count": 1, "articles": [{"title": "[금융권 말말말] 신현송 &quot;기후리스크, 더 이상 지평선 너머의 먼일 아냐&quot; - 신아일보", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1OY0wteDZhM05obFhMeTVWS1RhNVR3RFZ0dDlqeUVYZGYwSlZpRDU1cWwybVV2VFlfWXJUWWNlZVV0eVpnU1NScTNDT0NONThnc1JfSDZtRkhySTF5aXlPXzJrY2JCR1RKcHhaMFQxTHE?oc=5", "source": "신아일보", "date": "2026-12-06 09:53", "origin": "구글뉴스"}]}, {"topic": "금리 인상 기조 속 재정 확대 거론…&#39;국민배당&#39; 신중론 확산", "count": 1, "articles": [{"title": "금리 인상 기조 속 재정 확대 거론…&#39;국민배당&#39; 신중론 확산 - 위키리크스한국", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4tNWtMWl9HMGpSRFBlSC0zSU9pNUdaQ0Z6SkR5RV9QN1NkQ1N6bC1kWDMwSVJUTlUzZWhKRTI4Y2lSSEVqejY0ZzZZZ1NId2xIZVdwQ2syNFJEYlpxNF8xQlpkWmVEMVNyNV9YY1NhVFE?oc=5", "source": "위키리크스한국", "date": "2026-12-06 11:00", "origin": "구글뉴스"}]}, {"topic": "불이 꺼져도 재난은 끝나지 않는다[내일을 지키는 안전망⑥]", "count": 1, "articles": [{"title": "불이 꺼져도 재난은 끝나지 않는다[내일을 지키는 안전망⑥] - 뉴시스", "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5RUF9wbnFCZkh0Z0dfNlFQNHJoRVJHS1hmcGgwQXVaUUstbDBkbmhqQm9fMF9sVG9Db3ZNNy1zVGpOYlFjLXBaUTZrMnN2ME9HOEdQUHVONDI0cnlwbnhNctIBeEFVX3lxTE1vaG9TNXZtT2dyVVExdWxHWFdtWE9WX0lxUkRLMHB6aUQ4V2VXM01PUGdSWExCcUxtZjFkRnpxYWZEUnRMTUhuU2R6MHp4ajI1N1BuVWxKSnZMZ3FZUEEyd2RVWEtZdmNrZ1VZbHhpZlpxSG5wYldJZw?oc=5", "source": "뉴시스", "date": "2026-12-06 10:00", "origin": "구글뉴스"}]}, {"topic": "외국인 관광객도 찾는 명륜진사갈비…K-푸드 체험 수요 공략 : 네이버 블로그", "count": 1, "articles": [{"title": "외국인 관광객도 찾는 명륜진사갈비…K-푸드 체험 수요 공략 : 네이버 블로그 - Naver Blog", "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQQmRSaFRxdi0yd0JRYVBfdWVHbHRPRUotTWpaQnduMWQyUGFjNlZ4c3ItXzNtTG9CR215VEhsT04zWmpHSHNnanV6WFlSVDRkZ1NudUFiRTZiZjNwc3NJY0lxeFpDNXUzdWl4TjBZY3hfTm82VTRoNW82N25GX29RNXhaWGphQmt2N1o1M2dR?oc=5", "source": "Naver Blog", "date": "2026-12-06 10:52", "origin": "네이버"}]}, {"topic": "오늘의 용어: 디플레이션 — 상승률이 낮아지는 것과 값이 내리는 것", "count": 1, "articles": [{"title": "오늘의 용어: 디플레이션 — 상승률이 낮아지는 것과 값이 내리는 것 - 네이버 프리미엄콘텐츠", "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPeF9YWmFUZkx4aGNIakpBbV9MeDJuZ21HQ25RclBUVjdGc21NTGs0V2REbElNcjYzUjJ2QXoxSmp1V0tnME5rYWx2ZW9BYW8yTnhlc1d0V0pGdENlZUFMYVJaM2Uxd1NuX2dYbUF0M0s4LWUyTFlWYWw4T2p0RElQalprbmI2a0JfRl9GWDdqd3lTd1NBamRTcXlyVQ?oc=5", "source": "네이버 프리미엄콘텐츠", "date": "2026-12-06 08:35", "origin": "네이버"}]}];
+const list=document.getElementById('topicList');
+D.forEach((g,i)=>{
+    const div=document.createElement('div');
+    div.className='topic-item';
+    div.onclick=()=>selectTopic(i);
+    div.id='topic-'+i;
+    const cc=g.count>=5?'hot':g.count>1?'multi':'single';
+    const src=[...new Set(g.articles.map(a=>a.source))].slice(0,3).join(' · ');
+    const tn=g.topic.length>45?g.topic.slice(0,45)+'…':g.topic;
+    div.innerHTML=`<span class="topic-count ${cc}">${g.count}</span>
+        <div class="topic-info"><div class="topic-name">${tn}</div>
+        <div class="topic-sources">${src}</div></div>`;
+    list.appendChild(div);
+});
+function selectTopic(idx){
+    document.querySelectorAll('.topic-item').forEach(el=>el.classList.remove('active'));
+    document.getElementById('topic-'+idx).classList.add('active');
+    const g=D[idx],panel=document.getElementById('rightPanel');
+    let h='';
+    g.articles.forEach(a=>{
+        h+=`<a href="${a.link}" target="_blank" rel="noopener" class="article-row">
+            <div class="a-meta"><span class="a-origin ${a.origin}">${a.origin}</span>
+            <span class="a-source">${a.source}</span><span class="a-date">${a.date}</span></div>
+            <div class="a-title">${a.title} <span class="a-arrow">↗</span></div></a>`;
+    });
+    panel.innerHTML=`<div class="right-header"><div class="right-topic">${g.topic}</div>
+        <div class="right-count">${g.count}건의 관련 기사</div></div>
+        <div class="article-list">${h}</div>`;
+}
+if(D.length>0)selectTopic(0);
+</script>
+</body>
+</html>
