@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>카카오페이손해보험 뉴스 브리핑 - 2026년 12월 07일</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg:#f5f6f8; --white:#ffffff; --border:#e8eaed;
+    --text:#1d1d1f; --text2:#6e6e73; --text3:#aeaeb2;
+    --accent:#1d6ce0; --accent-bg:#eef4fd; --accent-border:#c5d9f5;
+    --hot:#e8453c; --hot-bg:#fef2f1;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text)}
+
+.app{height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.hdr{padding:16px 24px;background:var(--white);border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:8px}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;background:#fee500;border-radius:7px;
+       display:flex;align-items:center;justify-content:center;font-size:16px}
+.hdr h1{font-size:16px;font-weight:700}
+.hdr-r{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text2)}
+.period{background:#f8f4e8;border:1px solid #e8dfc0;color:#8b7a3c;
+         padding:3px 10px;border-radius:14px;font-size:11px;
+         font-family:'JetBrains Mono',monospace;font-weight:500}
+.stat-n{color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px}
+
+/* Main */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* Left panel */
+.left{width:380px;min-width:320px;border-right:1px solid var(--border);
+       background:var(--white);display:flex;flex-direction:column;flex-shrink:0}
+.left-title{padding:14px 20px 10px;font-size:12px;font-weight:600;color:var(--text3);
+             text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);flex-shrink:0}
+.topic-list{flex:1;overflow-y:auto}
+
+.topic-item{padding:14px 20px;border-bottom:1px solid #f2f3f5;cursor:pointer;
+             transition:background .1s;display:flex;align-items:flex-start;gap:12px}
+.topic-item:hover{background:#fafbfc}
+.topic-item.active{background:var(--accent-bg);border-left:3px solid var(--accent)}
+
+.topic-count{flex-shrink:0;min-width:32px;height:22px;display:flex;align-items:center;
+              justify-content:center;border-radius:6px;font-size:11px;font-weight:700;margin-top:1px}
+.topic-count.multi{background:var(--accent);color:#fff}
+.topic-count.hot{background:var(--hot);color:#fff}
+.topic-count.single{background:#f0f0f2;color:var(--text2)}
+
+.topic-info{flex:1;min-width:0}
+.topic-name{font-size:13px;font-weight:500;line-height:1.5;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topic-sources{font-size:11px;color:var(--text3);margin-top:3px;
+                white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Right panel */
+.right{flex:1;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.right-empty{flex:1;display:flex;align-items:center;justify-content:center;
+              color:var(--text3);font-size:14px;flex-direction:column;gap:8px}
+.right-empty-icon{font-size:36px;opacity:.4}
+
+.right-header{padding:18px 24px 14px;background:var(--white);
+               border-bottom:1px solid var(--border);flex-shrink:0}
+.right-topic{font-size:16px;font-weight:700;color:var(--accent)}
+.right-count{font-size:12px;color:var(--text2);margin-top:3px}
+
+.article-list{flex:1;overflow-y:auto;padding:8px 0}
+.article-row{display:block;text-decoration:none;color:inherit;padding:14px 24px;
+              margin:0 12px 6px;background:var(--white);border-radius:10px;
+              border:1px solid var(--border);transition:all .15s}
+.article-row:hover{border-color:var(--accent-border);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.article-row:hover .a-title{color:var(--accent)}
+
+.a-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.a-origin{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff}
+.a-origin.구글뉴스{background:#4285f4}.a-origin.네이버{background:#03c75a}.a-origin.전문매체{background:#f09000}
+.a-source{font-size:11px;color:var(--text2)}
+.a-date{font-size:11px;color:var(--text3);margin-left:auto}
+.a-title{font-size:14px;line-height:1.55;transition:color .12s}
+.a-arrow{opacity:0;margin-left:3px;font-size:11px;transition:opacity .12s}
+.article-row:hover .a-arrow{opacity:1}
+
+/* Empty state */
+.empty-full{flex:1;display:flex;align-items:center;justify-content:center;
+             color:var(--text3);font-size:14px;flex-direction:column;gap:8px}
+.empty-full-icon{font-size:44px}
+
+/* Mobile */
+@media(max-width:768px){
+    .main{flex-direction:column}
+    .left{width:100%;min-width:auto;border-right:none;border-bottom:1px solid var(--border);max-height:45vh}
+    .right{max-height:55vh}
+    .hdr{padding:12px 14px}
+    .hdr h1{font-size:14px}
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d0d0d4;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+    <header class="hdr">
+        <div class="hdr-l">
+            <div class="logo">📰</div>
+            <h1>카카오페이손해보험 뉴스 브리핑</h1>
+        </div>
+        <div class="hdr-r">
+            <span class="period">2026.12.07 08:00 ~ 2026.12.08 07:59</span>
+            <span><span class="stat-n">55</span> 기사</span>
+            <span><span class="stat-n">34</span> 토픽</span>
+        </div>
+    </header>
+
+    
+
+    <div class="main" >
+        <div class="left">
+            <div class="left-title">토픽 목록</div>
+            <div class="topic-list" id="topicList"></div>
+        </div>
+        <div class="right" id="rightPanel">
+            <div class="right-empty">
+                <div class="right-empty-icon">←</div>
+                <div>왼쪽 토픽을 선택하세요</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const D=[{"topic": "전통시장", "count": 7, "articles": [{"title": "화보협회, 겨울철 전통시장 화재 피해 예방 나서 - 보험매일", "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PdkZZeGlhM0xIUzBNOEljcnZUemt4WUQtOTRCcVVHNlJjeFRneGg3SG9YUTdGYXFWcDRRSDVpNXJNQ3otSWJGc1g5WXZhVjVXOEl1d3Y3ZzJSOVZWUElkaTJuNUphbjBl?oc=5", "source": "보험매일", "date": "2026-12-07 08:50", "origin": "구글뉴스"}, {"title": "화재보험협회, 경북 4개 전통시장 대상 화재예방 안전교육 진행 - 보험신보", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VU2JTRzVVYUpxWkJpWElMZG9ENHpNYTNhNzhFRVVacXZiSEktTFpndjJNcVJ0UmNmSnZVSjlORzh6dzJ4cU85V0hsM0xoYVhJbjEzcFJIOWg3RVE2a3BmMmo0am5SVG5RcGQw?oc=5", "source": "보험신보", "date": "2026-12-07 10:34", "origin": "구글뉴스"}, {"title": "겨울철 전통시장 화재 위험…화재보험협회, 상인 안전관리 교육 - 라이센스뉴스", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zN1FnenhIWVRLb2FISTVUU2tuUldjblFEd0JTcHgxdXZmUGdibkxRR0V5MW1TdGZ5Wk55bDBXT1MtWjlYMFp6TEJTM0dCcjQ0Rk80cWFxUmtuV21JRnJwYW52SUxscFRQblVF?oc=5", "source": "라이센스뉴스", "date": "2026-12-07 11:25", "origin": "구글뉴스"}, {"title": "화재보험협회, 경북 전통시장 4곳 화재예방교육 - 안전신문", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA4TG1hWHotdFl6VDBRRGQ1WHFIYVJScFhzVHAxVlNnZ1lFTVU4YWhSSWMwRmVNUTVOeXpUZEdJYUVYdVdKU2hBVDZQVHBEbTBLZkZ2OW81ZDhDbzUtTkdUc1poZzAtTTk3azNEd2NFSG8?oc=5", "source": "안전신문", "date": "2026-12-07 12:57", "origin": "구글뉴스"}, {"title": "겨울철 전통시장 화재예방 강화…화재보험협회, 경북 4개 시장 안전교육 - 소방신문", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BTklPNTR5SDhDSVpWcUROSlQ3VU14ZUJfMkRaQUstMVdHTWxZcWxtTXFCU193cTVZUWh4bThVTm5aa1NuWlJTRmE3MnRqazlyZnNYWFFaWVVfeGlCZnlNdlNyellTLWpGaE9n?oc=5", "source": "소방신문", "date": "2026-12-07 11:20", "origin": "구글뉴스"}, {"title": "화재보험협회, 경북 전통시장 4곳서 겨울철 화재예방 교육 - 파이낸셜뉴스", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1JQ25FUTQ2TGt1WVNMN3BfcFBLcnFjTGZDQWRObGNSQk5FNHJfdUhUeU9idm9SOTZZQ3V2RXlNTFE5LU1UZUFMb1V0NmZfeTY5QURld0FQZmF6dw?oc=5", "source": "파이낸셜뉴스", "date": "2026-12-07 10:48", "origin": "구글뉴스"}, {"title": "화재보험협회, 경북 전통시장 4곳 ‘화재예방’ 교육 - 핀포인트뉴스", "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9DdDlSWHF1RHhfdXpMOGc3TVBkUWl1YzBRUmttZG12N0R6N2VqeHQwTkVUdUNmN1Vfa0x2M2VJaVlXM3ctdUYyQ3V1eVhrYWdRcmg5TldkZ1gzcnB3MmtJUVdkeDdwRTBUNmJxTzBKMVJjU2vSAXdBVV95cUxNY0lnc1IzSHZ2bXBDb3hDWlZNeVdXaEswWlcxR2dnNFppVWZfdG1idHJaa3piZ2xiOTBINzA1V2t0MTlPYlFaRm5hSTR6RDFobUlPQ0RIODVXWVRsSEg5Skx1TVpiQWEzTVFfOVRzXzdXQUEyR08ybw?oc=5", "source": "핀포인트뉴스", "date": "2026-12-07 11:25", "origin": "구글뉴스"}]}, {"topic": "농협손해보험, ‘제13기 소비자패널 종합결과발표회’ 개최", "count": 4, "articles": [{"title": "농협손해보험, 소비자패널 제안 42건 채택…치매보장·간병인 일당 안내 개선 - 뉴스핌", "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFA1Smk0aWgtMjVMeVAzNlpLUTVDMktSOU45UURnR3BTdjMyMUUyS21JQjJ1VExjcGw0N0FvRHZSLXBaTTNpOGw3X1A5VUZaeWtjdDBBN2Q1VjRzNWFV?oc=5", "source": "뉴스핌", "date": "2026-12-07 10:50", "origin": "구글뉴스"}, {"title": "농협손해보험, ‘제13기 소비자패널 종합결과발표회’ 개최 - 농민신문", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBYVExxRWQxUmFUenk5UExSRm9sUmdrMFYyS0VXcnFYUHZJWjZOVm92VXFQQWdydmFwcmt5Z216dm9JTmdlSHFYZjdSc2lVMDJ4bzljZzl4SU80Zw?oc=5", "source": "농민신문", "date": "2026-12-07 10:24", "origin": "구글뉴스"}, {"title": "NH농협손해보험, ‘제13기 소비자패널 종합결과 발표회’ 개최 - 보험신보", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1BY3daTWhVM1FBdDlpaHZLSTA5anpsa0NTV2hzTVJzc3dvRk95Qmx2VDY4SlhVMkRMSjRCNnVVWmN5TTQ5S0FlQkJjQVpuRXFmN3d2aUx1N0lwR3NMMWhRLW5wNlVLZ25SR3NB?oc=5", "source": "보험신보", "date": "2026-12-07 09:39", "origin": "구글뉴스"}, {"title": "NH농협손해보험, 소비자 의견 상품·서비스 개선에 반영..42건 개선안 채택 - 한국정경신문", "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1yR3U0aWZCN1BfdlI2aE9Bc3l0d0ZhalpPbmM1cE9zUVNXZlR0VTgtQ20tS1hDNDc3QUtoRTVwRG1nZEVYMmVBZjJzNDBWelg5M3c?oc=5", "source": "한국정경신문", "date": "2026-12-07 10:34", "origin": "구글뉴스"}]}, {"topic": "공동 연구", "count": 3, "articles": [{"title": "카카오·카이스트 공동 연구 MTM 논문…&#39;뉴립스 2026&#39; 채택 - 지디넷코리아", "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE4wdlF5c01vUGxOeTlBd3ZuQ3RHb09jdTByMmVYc3FrT05ackNCQ0thLW1Yb1VXb3hJRVVna2lDbFVGby1lUlo5QmJwUzZJRmIwTzdkVEdn?oc=5", "source": "지디넷코리아", "date": "2026-12-07 10:27", "origin": "구글뉴스"}, {"title": "카카오·카이스트 공동 연구 MTM 논문…’뉴립스 2026′ 채택 - 와우테일", "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAtLWRrcDNvS2gxQUlVTXlDekR3aWJCeVpVQXZmS0F6dmVjMTlLeFJTREdZMHN1LVFTcnc2SERKaTdzMnFmbTdPQkhPOVl5NVU?oc=5", "source": "와우테일", "date": "2026-12-07 11:11", "origin": "구글뉴스"}, {"title": "카카오, KAIST와 언어모델 공동 연구 3대 AI 학회서 발표 - 뉴스핌", "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBSS3ZDX1g1VFFTQWlXVG9mWWdqcENQZ1NnQzZ3dnk1bjRhQTRDSzhHNXFKVFRjODRLMWh1Q3dpcDU0cHZYU0hMY0JGZS1OYUV6dnpuVktOMFBBZW0w?oc=5", "source": "뉴스핌", "date": "2026-12-07 09:30", "origin": "구글뉴스"}]}, {"topic": "체크카드 카카오뱅크 트래블", "count": 3, "articles": [{"title": "카카오뱅크, 트래블 체크카드 출시…&quot;애플페이 연동 개발중&quot; - 머니투데이", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1HcC14d1duY1JKejNLeVlsNWI0YVFhME14bnIxZjRJb29ZMVdFNnZZTXVfemtEdXFuNzc3QWl5Tkt2Q0VkWlR1TWl2Qms1dnBTWnZNb1VOWlhEdXhSUXZ4c1dGeF9GaTFlNUxF0gFwQVVfeXFMTU40UmJCQm5TeW10UEl4ZGlMc0NJaFBQLXpZSzVpeVlUa0QydWVROGZyWGx1NzFWZ3haQXV1ZUJVdHlfVXF4MkNwcEJFNkJ6ZzFfM3lCRGt4Ym5zQWh4VUliZEJFSVRVQWc2elJZS0UzTg?oc=5", "source": "머니투데이", "date": "2026-12-07 10:20", "origin": "구글뉴스"}, {"title": "카카오뱅크, 트래블 체크카드 출시 - 이뉴스투데이", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLTlJmVWowcVR0blZWQ0g5X0VIV094eFJRZzFJYVBFUmkwMTFQSUNEYWh6T2V0MWZQNFUtSFBjemlONTRCSURfek5WTW03R2NzM25IZVBEZEs0Xy1ZV0VOMUV2bEs4MEl2dEJYcU90OVjSAXRBVV95cUxOTjVXRFB5ODEtbm9DR3owSmE5ZlM3X0NNRlEwbnJDN1N0Y1gySDY3NGNtWjZKeTZfTFhCdVp3Ulk4a2oyY1ZGdC10bzg0ZGlJaC1TMFVOR28zbC0yTjUxYTlmMzdneHh5dzRwWTRydDlRU055Vg?oc=5", "source": "이뉴스투데이", "date": "2026-12-07 09:12", "origin": "구글뉴스"}, {"title": "카카오뱅크, 트래블 체크카드 출시…해외여행 특화 혜택 강화 - 브릿지경제", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5UZlJuZkdaeUd6UWY2VW9LVmUxMERNMnprTk9Xcjh3WGNpNDFHUUpRaW1rVklZd0ZpWV8xS1Q3VmowV0tJeTh5aHc5Mjc3TUh1LXBGMjFyc0F5dw?oc=5", "source": "브릿지경제", "date": "2026-12-07 09:47", "origin": "구글뉴스"}]}, {"topic": "가짜 금감원 소비자경보 증권사", "count": 3, "articles": [{"title": "&quot;유명 증권사 앱인 줄 알고 깔았는데 가짜?&quot;…금감원, 소비자경보 발령 - 뉴시스", "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYYkVHbV94NEdvYU4tTzVJQ3lMMG9Ed3VfczJ0R0pPMnh5OU5zQVBPWVhDVlBvdGtwS2lSM2J1Vkh3eUxpMjEwRVBiVDU3WmtuV1pabGs0VFRGQUdnVTh2X9IBeEFVX3lxTFBPNUVLYnZrZXB1dTBBT05YdzdRUU5ubkFsYnpDeFlELXIxRWdDUVhiN1RmMFpqeWhKSUpzSGhKSDQydlZMZnV1aHduNGt6WDhFS2VqRVBXelRBeGFYc25DbV9FLWdwRWVMM0YxQzR0V2NPdHRGWExDNQ?oc=5", "source": "뉴시스", "date": "2026-12-07 12:00", "origin": "구글뉴스"}, {"title": "증권사 직원 사칭해 가짜 주식거래 앱 설치 유도…금감원 소비자경보 발령 - 전자신문", "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1kTUVld2JCamw1M3lIY09KbzN4ekptc2ZqOWtqck91ZkRKMW5lOGwxYzctRXhVSlVzQVU4TF9lRWl1U2NwaXBzWFVoN0tCQQ?oc=5", "source": "전자신문", "date": "2026-12-07 12:00", "origin": "구글뉴스"}, {"title": "가짜 증권사 앱에 6억 송금…금감원, 소비자경보 &#39;주의&#39; - 파이낸셜뉴스", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1UaHNKOTdQT19KTkMwZmcweUhFanRubHRRdmlVSnJJM0Vnd0JweUdzb0lKVlVqaXFydF9kNlcwbHZTM3JTSHE0dFA2MGo0VkhGdlZuUjdpQzlTZw?oc=5", "source": "파이낸셜뉴스", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "대출 제재", "count": 3, "articles": [{"title": "금융위, 대출 부실 신산업 창업·벤처대출도 제재 안 받는다 - 연합인포맥스", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5IajZsdl9JYmZSWWpiYmJpMEQ1TWNmWDM1aFZweTF0azNycDdZNWpqTkhEQ0hVcU01VEQwYTBKbVJxaFZmdnlxUkRHMDlrejgyTEVIQnFQSFRBQVloT2RtVVZHZmNlMDVfS284SThOWTM?oc=5", "source": "연합인포맥스", "date": "2026-12-07 12:00", "origin": "구글뉴스"}, {"title": "AI·반도체 창업 기업 대출 부실… 당국 제재 안받는다 - Chosunbiz", "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZm9PS2VpX2tZX194NV90MzlTM0otUFJUWUZ2TUwzWEJQbjVZVVh1TFVrem5FYzh0NEtYSENpZndyZWNMOW40T3RiS05ydl9ncDZCLXZCT0JjeWViNFpGcEZnMXZSZElYbW9yOWQyZV95LXJhb3hSMzVlY3E1VnZRd9IBlAFBVV95cUxPY1U3dDlHMEliU0dyZXNmRnNucElTS29xOHRoNTI0Wnd0eURiQ245U3JKNHB4Q0NtTE9ibzJSSHN0QmphZUljTnhoVnV2WFExdkhyN0tSRXlIVVJzQmtCY05kQXRtTktBblUxQy1KbFFUU1JCMy14a0dkSlg0eS1jRkVEUHFNN3BPMGNPUU5vRTRicW5S?oc=5", "source": "Chosunbiz", "date": "2026-12-07 12:02", "origin": "구글뉴스"}, {"title": "금융위, 신산업 대출·투자 손실에 제재 부담 덜어준다…146조원 규모 - 데일리안", "link": "https://news.google.com/rss/articles/CBMimAJBVV95cUxQbFB2aEdqWVNwNi1uRmJxR0N3eXdXblM3eG84dWZnekJ4UmwtMlgtenBpT1RvZ0Vha2kzZUc3STIzakx5WWRyTGRhR08zbGVzbC1XcnZjQUZ5dlI5eGtzRmFBdGNyZ2xCdWgwc01NR0JQSzNxSUNjU0FCaW1GcW5IdFY0Y3FCaHVuUExiQjkzWGZPZmM1ejY0akNvZXdNczlSbmx0V0hhWG9odFVPRmdzZlAtUEl0TzVZQllJSDBoSlBSTVp6VkFCcFc0SWVORWxEX201dVZRZElaYWNvdzlzYWhyNUh6bnlxWDNDS3pjUXFXbDBCdmFneWwwT081M2MwZ3lKc3U1YVBWYV9YaTAxREhJX0dPSEhr?oc=5", "source": "데일리안", "date": "2026-12-07 12:01", "origin": "구글뉴스"}]}, {"topic": "1 기관 장중수급포착 주가", "count": 2, "articles": [{"title": "[장중수급포착] 카카오, 외국인/기관 동시 순매수… 주가 +1.48% - 뉴스핌", "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE03N2xYVnN4VkhBNWM3cnVwOEdnOUZydmJhU3FDeThqbVNhVktPWTR0QnB2anRFbUgydmh5SlNXU2dNb0k4YlJhNkU4MEVGWnNRb1BjSmp4dVRxWlpn?oc=5", "source": "뉴스핌", "date": "2026-12-07 10:16", "origin": "구글뉴스"}, {"title": "[장중수급포착] 카카오페이, 기관 5일 연속 순매수행진... 주가 +1.64% - 뉴스핌", "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9zX0NDNEdPazlKWTltOVRYUXpsOVRTcjhYSHNKQ2w0UEpTbFVmZ3dMQnFMV09tV1E5SDE5S05ULXN6U3NmYllnT216dnAybklTVDdOeXFXY0VIQXUx?oc=5", "source": "뉴스핌", "date": "2026-12-07 10:15", "origin": "구글뉴스"}]}, {"topic": "금융 면책 부담 생산적 제재", "count": 2, "articles": [{"title": "생산적 금융 &#39;부실 책임&#39; 부담 낮춘다…금융위, 제재 면책 442조원으로 확대 - 뉴스핌", "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GbGxwYXBxeVlIbUxjaElvcWFFU19zOW50b2c3VlFnMk0zQ3VUZDh0MEtlR3NiMkNSX1E0OGZseEQ2Xzc0ZmR4bHFwQWVzMFVFaENTemg2ZVdQb0RJ?oc=5", "source": "뉴스핌", "date": "2026-12-07 12:00", "origin": "구글뉴스"}, {"title": "&#39;생산적 금융&#39; 제재 부담 덜어준다...벤처융자·정책펀드 면책 - 비즈워치", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBGYURYZTQzN3hlM0FOWFFoZXk3SzBGb3M2aURRUnVSSHplRUtrRm9vUG9hVUZITlI4OHlCeUFjbEdrLUIzS09ncDA0eUJhczdYdEFxV0kwN0hmTkwyNVU0Z2pza3J4ZTlyNFE?oc=5", "source": "비즈워치", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "금융위 대상 면책", "count": 2, "articles": [{"title": "금융위, 창업기업 융자·정책성펀드 투자 &#39;제재 면책&#39;…금융권 &#39;441조&#39; 대상 - 뉴스1", "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1NQ2pOY2JuNVoyNllEaUVNLXplS0lFNnoxbDl1WG1wY1lOYW5QaFQ0SHZHbllNOTFVWm53a09ienZrblR2UDZQUlRvOXg1N29ucGl2bmxmQzlsd3VQNmJRc29n?oc=5", "source": "뉴스1", "date": "2026-12-07 12:00", "origin": "구글뉴스"}, {"title": "금융위, 신산업·정책펀드 투융자 면책 확대…대상 442조원 - 연합뉴스", "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZRDlTZVlFQnZaTG9tVTFNb1FBUEgzNXkxcWt1OGNXOTB3c2ctNV9MRksxTFFHeW5pdURLZGVhV21QN3YyVE9oc0tEalBMQk9rZS0yOHVTV3RPZTjSAWBBVV95cUxOOXdJSGdXRkJqTGZiZU9OUk16b1Q2ZGNTTjJGMGtzRTNtbTJqa1puckg4UVFIb3k4dnd1VjBPREwxNC13UFo0XzZZdjU2Wm9aM1AyakE3RllXUklMTDdZbTI?oc=5", "source": "연합뉴스", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "금리", "count": 2, "articles": [{"title": "한경연 &quot;한은, 한두차례 더 금리 인상할 듯…소비에는 제약&quot; - 연합인포맥스", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE14NXdIVVNrT3dndy1HLV8ybWlKYndobzF5S0RCVG5zdnYyYy0tOHVwWGFYTWl2OTVKRVI1VEJ4QzRnMWVpRkVxQmV4ejdBRGY3eWI0YnczUU1wdmcxQU5uMlhzZEY4LUdwTHp6MUdMQlg?oc=5", "source": "연합인포맥스", "date": "2026-12-07 12:20", "origin": "구글뉴스"}, {"title": "OECD, 한국 성장률 상향…금리 인상 압박 커지나 - 파이낸셜투데이", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBWc2k3WXVBQ0Vkdi04NG9MRjBkR0IwNzlvSHB4ZHM0NEduUFFaNzZXNUFFeXJHbl9DckVQeU1YajhiZTA5Wl9YY0gyVk1fZWZkSXZFcWtCSXhNcFhLcEFIY1ZhWEZLbXkwSlHSAW5BVV95cUxNcTFGX0FoSXN2VGwtbzdjMEJRc015RURkLXFQYXlkMjNHTi1IcnVJNDROckxBdUdXTzdpSnk5Tm9xZlhFX1RGMmV3bThUNW4zRHZIaHhMVFZoWG9jdGprZlppVFFDNV9OZ2pHU1lSZw?oc=5", "source": "파이낸셜투데이", "date": "2026-12-07 08:52", "origin": "구글뉴스"}]}, {"topic": "택시 배차하던 카카오T 기술, 이젠 軍 차량·로봇에…국방에 눈 돌린 IT 기업들", "count": 1, "articles": [{"title": "택시 배차하던 카카오T 기술, 이젠 軍 차량·로봇에…국방에 눈 돌린 IT 기업들 - 한국경제", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFAzbWhrVFVzLUN0ejRieUJjNDNvaGVkNnN0NDlCZFplVlowWXNscjJ3MzRsaXBEejV6WWpZNm1FZXU5VjlkZ2lKWnFXeEhMUVVubFFEM1hwejBFdw?oc=5", "source": "한국경제", "date": "2026-12-07 11:27", "origin": "구글뉴스"}]}, {"topic": "카카오뱅크 AI 이모지·OX 퀴즈, 12월 7일 정답은?", "count": 1, "articles": [{"title": "카카오뱅크 AI 이모지·OX 퀴즈, 12월 7일 정답은? - 아주경제", "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBLeTZvdU9hV1FMUndGNVJjMkJNaWdCYno1VWZvUEZEMFVXWWVlQjZtVE1xRlhQOUVSVFYtSzkyUzM2RWZRdUFuR21HeWRsQ3JvR1k5S3dWUE95QdIBWEFVX3lxTFBqbUc2MDdyZm8yTTlYamZJenVPQVJjZzlQMlV4TzRlMDNnRVZFdmQ1X3oxeTVHRmNYR0ZBZXJjdjZ4NHJxNnZid1JMSkt5RHZmSjJwZnVPSF8?oc=5", "source": "아주경제", "date": "2026-12-07 08:01", "origin": "구글뉴스"}]}, {"topic": "네이버는 ‘교실’·카카오는 ‘학회’… 확산·고도화로 AI 영토 넓힌다", "count": 1, "articles": [{"title": "네이버는 ‘교실’·카카오는 ‘학회’… 확산·고도화로 AI 영토 넓힌다 - 천지일보", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5DV3N1cTcyZndMSVM4VGlXUFJIUkF4eGVRc1BPN1lHVW9udlB3ODdSOGpSbzVIcWxjZk8zLTZKeFhXRGp6cXJRYm5feHEzNGtSRWctT3EyR01DMTNDcnZ2R0czUkxCdm9ZaXc?oc=5", "source": "천지일보", "date": "2026-12-07 10:22", "origin": "구글뉴스"}]}, {"topic": "한화證 “카카오 인적분할, 과거 중복상장 떠올라… 카카오X·카카오AI 주주 이해상충 여지”", "count": 1, "articles": [{"title": "한화證 “카카오 인적분할, 과거 중복상장 떠올라… 카카오X·카카오AI 주주 이해상충 여지” - 팝콘뉴스", "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBzYzMtb0FZNzBPMnVOT1JyWXUtNzdGd0t0SUZpZmpOb0pOTkNwblVsRlU3TXNVdklOSzV6bjhfZmVnQWp3Q0wtdm9rUzZFWVZyWHN3X3FKZjg4bFF1TlI1R3M0VzBKcWlnc0R2c2tHc9IBckFVX3lxTFBINWRkQjgtY0gzZ2FfcnRwdjgtbDRlbDRRWkdSRmVMaVhMeUVnUk1LMEJqUXZNMjhEeEZmb29SRC1PenJ2QXU4YnRLa05OQWxWbDJDOHdpUDRNeGtWWmNmZ0lxQUVkblM0TEVEM2g4bTNJQQ?oc=5", "source": "팝콘뉴스", "date": "2026-12-07 08:37", "origin": "구글뉴스"}]}, {"topic": "삼성생명 &quot;AI 혁신이 현장 영업 경쟁력 핵심&quot;...30분 걸리던 보험가입·설계 10초 만에 뚝딱", "count": 1, "articles": [{"title": "삼성생명 &quot;AI 혁신이 현장 영업 경쟁력 핵심&quot;...30분 걸리던 보험가입·설계 10초 만에 뚝딱 - 녹색경제신문", "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxNGpiUGx6a2lxbW43dlQ2d3dOWEpkd0dXWTFzVnlNRWNuWEZDLVMzWWxxeTlUMDN6NDhKbkRBV29mMngyUmFKb2Z3ZUVPNndqTjVrSVVqRWtmX0JiTHNFRktpSjJ2RFJS?oc=5", "source": "녹색경제신문", "date": "2026-12-07 11:30", "origin": "구글뉴스"}]}, {"topic": "농협경제지주, &#39;농업경제 AI 혁신챌린지&#39; 개최", "count": 1, "articles": [{"title": "농협경제지주, &#39;농업경제 AI 혁신챌린지&#39; 개최 - 뉴스락", "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9HMGxwakJqOHA4OWJnaUlKVzZGS2Z4M0laVTBnU3VydDJHUmYwR21qdVM1cHRQamhtTGZlTlk0VnNYdmpxOUJuVzRaOENtZlEtNndhLTVmYzBEdmxJT1M5SWxOQVRBVWN2OW80Wg?oc=5", "source": "뉴스락", "date": "2026-12-07 09:25", "origin": "구글뉴스"}]}, {"topic": "금감원, 정보교류차단 ‘표준 FAQ’ 공개…내년 1월부터 ‘이해상충’ 명문화", "count": 1, "articles": [{"title": "금감원, 정보교류차단 ‘표준 FAQ’ 공개…내년 1월부터 ‘이해상충’ 명문화 - 마켓인", "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9KQjlyZlhTcTdkZ3V4aXpBU3ZVZGtfWFRnOWljeG5IRWtPUlhZdlpLbVpTMXNUd29TV2g1OF83d3NLVDhqZHVxSlZ0M2VhVTkwOEdfaV9xWV9qVExtMVJwTkYwM25FX2xTa1dFb2JJeHU4LWc?oc=5", "source": "마켓인", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "금감원, 가입특약만 담아 보험약관 분량 10분의 1 축소", "count": 1, "articles": [{"title": "금감원, 가입특약만 담아 보험약관 분량 10분의 1 축소 - 연합인포맥스", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE55MldJODNjWE5JOFhfck5nLXM1anlOYzBnTU10blQ3bGloQTB5SkhmcUx1QVpyV3MwUG45aUpLYkFaZXVxZDhDeXY5eFZNLXNxN0lUcE9JZTU0a0FVdjl5TWRXOFNwT0hjUjgwTVFFNGbSAXRBVV95cUxPb25hWXdrR1FvQm1HdEJfOGMtS3B3dS02ZEZEM3JQd2xrZzJsSVJSeTlJSEN0a3R6QW1mRlUzQW1PWmxvdjFPYlFnT1BrZjlVSExldVB0OUdkNDNPaXBvN0gtMWhhNUl2WndyVElJVnhnYmFpVQ?oc=5", "source": "연합인포맥스", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "1천611쪽 `벽돌 약관` 190쪽으로 압축…금감원, 보험분쟁 기준 손질", "count": 1, "articles": [{"title": "1천611쪽 `벽돌 약관` 190쪽으로 압축…금감원, 보험분쟁 기준 손질 - 매일신문", "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1aQktRdURkei1abXczdm9ERlg0X2tXYnZpX1dkZ0NQZlZhMWUyamRQRXh6dlBadnN5ak40aURma211WnpEM3lvaWJOb3Izc0xaMHRnQ3FSd1FtX1VUajNFS2FB?oc=5", "source": "매일신문", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "금감원, 보험약관 손질⋯가입 특약만 담고 지급기준 명확화", "count": 1, "articles": [{"title": "금감원, 보험약관 손질⋯가입 특약만 담고 지급기준 명확화 - 이투데이", "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFAwbEJHNWQydGJjU0pDcEFuQ3ZnZ1JWUGUwWlAwTUdHQWY3RW0wbHFNWmM1U3Jfc05zU1BkbS1yZzh2Vko3dE5ScFFLdXoxRFRyaWVZYw?oc=5", "source": "이투데이", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "[보험사 이모저모] 임기 앞둔 보험사 감사직…금감원 출신 &#39;물밑 경쟁&#39;", "count": 1, "articles": [{"title": "[보험사 이모저모] 임기 앞둔 보험사 감사직…금감원 출신 &#39;물밑 경쟁&#39; - KB Think", "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1tOE0zQ2NVOFVtTzQwdnljaE9lVkZXUlhESzV3LW5JSThrYkpWSVVrT3oxb3JMUDBFRnZ3TkZkdjNnWDBvTy1PaEZud25KR29RcWFIY09NLXhXbkZvZEZxSjE1Ty1QRm5nTF9vbVM0anluUQ?oc=5", "source": "KB Think", "date": "2026-12-07 08:43", "origin": "구글뉴스"}]}, {"topic": "&quot;자금 필요한 곳 적시에&quot;…대한상의 금융위, &#39;민간 투자 마중물&#39; 논의", "count": 1, "articles": [{"title": "&quot;자금 필요한 곳 적시에&quot;…대한상의 금융위, &#39;민간 투자 마중물&#39; 논의 - 글로벌이코노믹", "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQS2hhcHJvT0pSLU1pdkQ2emFwTzU5WmJmNzh4QzFWWmJKREZvaUdWM1dka1pudi1JT3ZweHdPQVhLdVBzcmdFNWlMWG1TbWpEQnVPVWw2NzZabkZqV2NFV0ZVZ0h2RVJRTlczRU1kUlZJY2hTeFB2UmFRVmxIZFJiMmRleUs?oc=5", "source": "글로벌이코노믹", "date": "2026-12-07 08:35", "origin": "구글뉴스"}]}, {"topic": "금융위 2027년 예산 9.6조원 확정…서민금융·청년 자산형성 지원 확대", "count": 1, "articles": [{"title": "금융위 2027년 예산 9.6조원 확정…서민금융·청년 자산형성 지원 확대 - https://www.thedailyeconomy.kr/", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1jMFJ4M1R1R0praW1PMUdlRlA3Ui1aM0xHaEttaXhZazl1QmRGdVM4QTE3OUNIWXZERUtmcFowVUYtNm82YS1sYnl0Y1NScGoxZmdkREtMQ1hWaGpkUXNERnFhTU90cl8yYjZvb3NiQ1o?oc=5", "source": "https://www.thedailyeconomy.kr/", "date": "2026-12-07 09:47", "origin": "구글뉴스"}]}, {"topic": "금융위, 워크아웃 법원인가제에 ‘신중론’…신속·자율성 약화 우려 [2026 KFT 국회정책포럼]", "count": 1, "articles": [{"title": "금융위, 워크아웃 법원인가제에 ‘신중론’…신속·자율성 약화 우려 [2026 KFT 국회정책포럼] - 한국금융신문", "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTFB4WklnMkRyNG5WMFctQ25hV19aMnowUGFDV2V0MXJZRTJjY2FIUlkzOVJhaHFlQ242SGhUbFlqWDA5aHl5UEJJWWd4d1VyZUNSTjVnTV9hWHZ0NmlWcDdBZl9DU1pjOVZqbkt3WmVHcUUxX3Q1MEFxcUEySjI?oc=5", "source": "한국금융신문", "date": "2026-12-07 12:47", "origin": "구글뉴스"}]}, {"topic": "금융위 &quot;예보, 사전통지 없이 부실관련자 코인 거래정보 요구 가능&quot;", "count": 1, "articles": [{"title": "금융위 &quot;예보, 사전통지 없이 부실관련자 코인 거래정보 요구 가능&quot; - 디지털애셋", "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5kUTc0S1h6YlNBM2VubzkwVFZmRWZNVTV1d0xwYnZLVXdWbUlsU0Z4UWxGLU1KM0hNck4tM3g3a1BHR3BtbnEzR2tRRkJ4dGkxMXZWVzBITFZfX1ppcjFQUDU0UGtPOVVBSEktekF4RGhiQQ?oc=5", "source": "디지털애셋", "date": "2026-12-07 12:15", "origin": "구글뉴스"}]}, {"topic": "AI·반도체 창업기업 대출도 면책특례…145.9조원 규모 확대", "count": 1, "articles": [{"title": "AI·반도체 창업기업 대출도 면책특례…145.9조원 규모 확대 - 뉴시스", "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5tRWxBejh5VmhWbzdnYWk3aHRNOVNEb3lsWl9pU0ZESW5EVVZWMUVXd2dEQUdRX0ZLMjM5QXROazA2TnhUV3JHS1VYMWxBVlF5bWdfd1l3X3AzNldhLVp1RNIBeEFVX3lxTFBNVnd2WHJlS2xkbm1hU0RlZmpiSDV4TzR6MjY2bW13ajNLM3o1NXVNR1hVMGFiWkI0UEl6OFN4cWNweEZpMllfN05CVzh4NGVnT0FQUDdrTTJXeVJyYW5feVRzZEdNNGFUb3JMNi1TazJQUUNKT1VFdA?oc=5", "source": "뉴시스", "date": "2026-12-07 12:00", "origin": "구글뉴스"}]}, {"topic": "금융위 금융정책국장 누가될까…손주형 유력 속 김동환·유영준 거취 변수", "count": 1, "articles": [{"title": "금융위 금융정책국장 누가될까…손주형 유력 속 김동환·유영준 거취 변수 - 연합인포맥스", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE00U25ZMnNpdXhVN2hyam9vRmJtcEExTmJUXy1hc21LYWhNc19wenBETy1FWWJKbmdTeWNUcENreW1KNFZFUVNSM3dPS1RScFV4by1TTDdNb0xYOFBmOGZLdEJWQzlrUUt2X0huOExsZi0?oc=5", "source": "연합인포맥스", "date": "2026-12-07 08:42", "origin": "구글뉴스"}]}, {"topic": "中당국 &quot;모든 금융활동 감독…사각지대 없앨 것&quot;", "count": 1, "articles": [{"title": "中당국 &quot;모든 금융활동 감독…사각지대 없앨 것&quot; - 한국무역협회-KITA.NET", "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNZ3M5aGlzQ3NGT2I5Nmo3WV92TkZJUkZmQUc2Rlc4aE5XaUUyaXloMjEyRFVzQUh2U0M2V0o0OUphNjY2cGF3dXZxbVlmN2YwNUJ1X3BFbmUxb05XSkZfS1FlOU9ZV2ZvWEloay00WUpLeG1TbUxienI5SXQtOWpfb240ZkxsNHpYalEzMw?oc=5", "source": "한국무역협회-KITA.NET", "date": "2026-12-07 09:14", "origin": "구글뉴스"}]}, {"topic": "조 단위로 벌었는데 먹고 살 걱정…은행 수익지표 6개월째 추락중", "count": 1, "articles": [{"title": "조 단위로 벌었는데 먹고 살 걱정…은행 수익지표 6개월째 추락중 - 매일경제 마켓", "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBxWU9JWGktZnNlVjFubm1NVDFnWkpjZFRsZ2p3dGdBMHlidzgxc3JVM2ZWc1d6Njh5X0xZYThNdWVkeEM4WDNNYnREQ0NRajROSHc?oc=5", "source": "매일경제 마켓", "date": "2026-12-07 10:03", "origin": "구글뉴스"}]}, {"topic": "한은은 긴축, 정부는 동결·지원 &#39;엇박자&#39; … 최고가격제 빼면 물가 3.2%, 번 시간 동안 출구 전략 있었나", "count": 1, "articles": [{"title": "한은은 긴축, 정부는 동결·지원 &#39;엇박자&#39; … 최고가격제 빼면 물가 3.2%, 번 시간 동안 출구 전략 있었나 - 뉴데일리 경제", "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBHNlFIdTBZVlVCbFN4RGs2ZUN0ZnVxZ25HeFFjc1FrM3Q4blNLLTM3bkgwOFdTTThjejlWQURleGwyT1hSZll1UUVtaVAxcUZmUm9pdDIzWnljdnZpWTVVSk9MR0pCZW9tM1ZhVTFocTJpXzNDTDF3bmNIWdIBgAFBVV95cUxQNjV1MF95ZmRUeW1DbldQcWs2U1JFZWFyMUlKVHRlWGVhbUQwcFVBWE9MdEQ4MVVwTEZxdVRaQnpzNlhxLVJwMEhvT3VMNE1iS0xkMl9RMXY3SlVzc1BqcXpJVUdMNGRENW1RNHcxZjA4TEY1UTBMa1FVUnRsTWNfXw?oc=5", "source": "뉴데일리 경제", "date": "2026-12-07 11:55", "origin": "구글뉴스"}]}, {"topic": "연말 &#39;대출 셧다운&#39; 피했지만…빡빡한 주담대 문턱에 고금리까지 &#39;이중고&#39;", "count": 1, "articles": [{"title": "연말 &#39;대출 셧다운&#39; 피했지만…빡빡한 주담대 문턱에 고금리까지 &#39;이중고&#39; - 뉴시스", "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4tcHVadmFNS3BaOGVHMmV0dk9NRVpwa1FhaVg3YzlLVXZSck13RVgxWkJVZUI4NXBJWlRucEtaczJfWHNvZUcyUGpBMTQ3UnVuZ3dyT09EUVpXRlh1WTMzT9IBeEFVX3lxTE41R2Z1dWpuQTRPQUNHbGpBSTVnV19mRzhuR056bDNiNlZuQWxuLUZTMVdTcFJhWmd0Yk93SDlGdjdEaWpvT1RJcExsb1NIeW01OWotU05XZzBoanlaOF9BMXN3eTVKVVlaeUxITjJidVZhdW0wd25heQ?oc=5", "source": "뉴시스", "date": "2026-12-07 11:01", "origin": "구글뉴스"}]}, {"topic": "글로벌 IB, 내년 한국 성장률 2.9~4.2% 전망…반도체 호황의 내수 파급 효과가 변수", "count": 1, "articles": [{"title": "글로벌 IB, 내년 한국 성장률 2.9~4.2% 전망…반도체 호황의 내수 파급 효과가 변수 - 폴리뉴스 Polinews", "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5XN01rV1l3b1JuUzBjV0xZcXRRcUwxM0Fwc0tDa2tpMDMxYV9ZVzgtVExFU2JFazZGbHgzWmlQcXpYSGN2WEY5SjFXeWRBVW55U2tTSEwzMVhxNjZWNUtRTWtuQ0hMUWRPamhPVktB?oc=5", "source": "폴리뉴스 Polinews", "date": "2026-12-07 12:37", "origin": "구글뉴스"}]}, {"topic": "[보험브리핑] 현대해상, 여주시 반찬지원 사업 후원 외", "count": 1, "articles": [{"title": "[보험브리핑] 현대해상, 여주시 반찬지원 사업 후원 외 - 서울파이낸스", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1lYURpNnY3Y1plQTZESjgyOWpUMGhPY2NKNURSTkRONFVSNE9sbXJYMmpraW45ai1EbHBNZ1hoZXdBVGhxVFBMOGtWOF9paXEwcHo2NXFjdktLeHptc0QzUkZSZU5hY2ZlLWc?oc=5", "source": "서울파이낸스", "date": "2026-12-07 10:21", "origin": "구글뉴스"}]}, {"topic": "내년 &#39;역대 최대&#39; 118만 개! 어르신일자리 신청 방법 알려드려요! : 네이버 블로그", "count": 1, "articles": [{"title": "내년 &#39;역대 최대&#39; 118만 개! 어르신일자리 신청 방법 알려드려요! : 네이버 블로그 - Naver Blog", "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNm1QSmE0RHd0cjBpNVZJSWRtVjlQdzVpSXMxX1o2b0JEcHN0b05IbXBPc1RsNTNNd2NMS3ZzNVQ5aVBfUDRPSWV5WGJIWjFtYXcteFA2OGJkQnV1M19qOGNZMHdrbUdFYzNIVWp1TVUxV3NJRjByTmFOVHp6cElzRw?oc=5", "source": "Naver Blog", "date": "2026-12-07 10:52", "origin": "네이버"}]}];
+const list=document.getElementById('topicList');
+D.forEach((g,i)=>{
+    const div=document.createElement('div');
+    div.className='topic-item';
+    div.onclick=()=>selectTopic(i);
+    div.id='topic-'+i;
+    const cc=g.count>=5?'hot':g.count>1?'multi':'single';
+    const src=[...new Set(g.articles.map(a=>a.source))].slice(0,3).join(' · ');
+    const tn=g.topic.length>45?g.topic.slice(0,45)+'…':g.topic;
+    div.innerHTML=`<span class="topic-count ${cc}">${g.count}</span>
+        <div class="topic-info"><div class="topic-name">${tn}</div>
+        <div class="topic-sources">${src}</div></div>`;
+    list.appendChild(div);
+});
+function selectTopic(idx){
+    document.querySelectorAll('.topic-item').forEach(el=>el.classList.remove('active'));
+    document.getElementById('topic-'+idx).classList.add('active');
+    const g=D[idx],panel=document.getElementById('rightPanel');
+    let h='';
+    g.articles.forEach(a=>{
+        h+=`<a href="${a.link}" target="_blank" rel="noopener" class="article-row">
+            <div class="a-meta"><span class="a-origin ${a.origin}">${a.origin}</span>
+            <span class="a-source">${a.source}</span><span class="a-date">${a.date}</span></div>
+            <div class="a-title">${a.title} <span class="a-arrow">↗</span></div></a>`;
+    });
+    panel.innerHTML=`<div class="right-header"><div class="right-topic">${g.topic}</div>
+        <div class="right-count">${g.count}건의 관련 기사</div></div>
+        <div class="article-list">${h}</div>`;
+}
+if(D.length>0)selectTopic(0);
+</script>
+</body>
+</html>
