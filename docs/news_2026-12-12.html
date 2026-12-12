@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>카카오페이손해보험 뉴스 브리핑 - 2026년 12월 12일</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg:#f5f6f8; --white:#ffffff; --border:#e8eaed;
+    --text:#1d1d1f; --text2:#6e6e73; --text3:#aeaeb2;
+    --accent:#1d6ce0; --accent-bg:#eef4fd; --accent-border:#c5d9f5;
+    --hot:#e8453c; --hot-bg:#fef2f1;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text)}
+
+.app{height:100vh;display:flex;flex-direction:column}
+
+/* Header */
+.hdr{padding:16px 24px;background:var(--white);border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:8px}
+.hdr-l{display:flex;align-items:center;gap:10px}
+.logo{width:32px;height:32px;background:#fee500;border-radius:7px;
+       display:flex;align-items:center;justify-content:center;font-size:16px}
+.hdr h1{font-size:16px;font-weight:700}
+.hdr-r{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--text2)}
+.period{background:#f8f4e8;border:1px solid #e8dfc0;color:#8b7a3c;
+         padding:3px 10px;border-radius:14px;font-size:11px;
+         font-family:'JetBrains Mono',monospace;font-weight:500}
+.stat-n{color:var(--accent);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:14px}
+
+/* Main */
+.main{flex:1;display:flex;overflow:hidden}
+
+/* Left panel */
+.left{width:380px;min-width:320px;border-right:1px solid var(--border);
+       background:var(--white);display:flex;flex-direction:column;flex-shrink:0}
+.left-title{padding:14px 20px 10px;font-size:12px;font-weight:600;color:var(--text3);
+             text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);flex-shrink:0}
+.topic-list{flex:1;overflow-y:auto}
+
+.topic-item{padding:14px 20px;border-bottom:1px solid #f2f3f5;cursor:pointer;
+             transition:background .1s;display:flex;align-items:flex-start;gap:12px}
+.topic-item:hover{background:#fafbfc}
+.topic-item.active{background:var(--accent-bg);border-left:3px solid var(--accent)}
+
+.topic-count{flex-shrink:0;min-width:32px;height:22px;display:flex;align-items:center;
+              justify-content:center;border-radius:6px;font-size:11px;font-weight:700;margin-top:1px}
+.topic-count.multi{background:var(--accent);color:#fff}
+.topic-count.hot{background:var(--hot);color:#fff}
+.topic-count.single{background:#f0f0f2;color:var(--text2)}
+
+.topic-info{flex:1;min-width:0}
+.topic-name{font-size:13px;font-weight:500;line-height:1.5;
+             display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.topic-sources{font-size:11px;color:var(--text3);margin-top:3px;
+                white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Right panel */
+.right{flex:1;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.right-empty{flex:1;display:flex;align-items:center;justify-content:center;
+              color:var(--text3);font-size:14px;flex-direction:column;gap:8px}
+.right-empty-icon{font-size:36px;opacity:.4}
+
+.right-header{padding:18px 24px 14px;background:var(--white);
+               border-bottom:1px solid var(--border);flex-shrink:0}
+.right-topic{font-size:16px;font-weight:700;color:var(--accent)}
+.right-count{font-size:12px;color:var(--text2);margin-top:3px}
+
+.article-list{flex:1;overflow-y:auto;padding:8px 0}
+.article-row{display:block;text-decoration:none;color:inherit;padding:14px 24px;
+              margin:0 12px 6px;background:var(--white);border-radius:10px;
+              border:1px solid var(--border);transition:all .15s}
+.article-row:hover{border-color:var(--accent-border);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.article-row:hover .a-title{color:var(--accent)}
+
+.a-meta{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+.a-origin{font-size:10px;font-weight:700;padding:1px 6px;border-radius:3px;color:#fff}
+.a-origin.구글뉴스{background:#4285f4}.a-origin.네이버{background:#03c75a}.a-origin.전문매체{background:#f09000}
+.a-source{font-size:11px;color:var(--text2)}
+.a-date{font-size:11px;color:var(--text3);margin-left:auto}
+.a-title{font-size:14px;line-height:1.55;transition:color .12s}
+.a-arrow{opacity:0;margin-left:3px;font-size:11px;transition:opacity .12s}
+.article-row:hover .a-arrow{opacity:1}
+
+/* Empty state */
+.empty-full{flex:1;display:flex;align-items:center;justify-content:center;
+             color:var(--text3);font-size:14px;flex-direction:column;gap:8px}
+.empty-full-icon{font-size:44px}
+
+/* Mobile */
+@media(max-width:768px){
+    .main{flex-direction:column}
+    .left{width:100%;min-width:auto;border-right:none;border-bottom:1px solid var(--border);max-height:45vh}
+    .right{max-height:55vh}
+    .hdr{padding:12px 14px}
+    .hdr h1{font-size:14px}
+}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:#d0d0d4;border-radius:3px}
+</style>
+</head>
+<body>
+<div class="app">
+    <header class="hdr">
+        <div class="hdr-l">
+            <div class="logo">📰</div>
+            <h1>카카오페이손해보험 뉴스 브리핑</h1>
+        </div>
+        <div class="hdr-r">
+            <span class="period">2026.12.12 08:00 ~ 2026.12.13 07:59</span>
+            <span><span class="stat-n">15</span> 기사</span>
+            <span><span class="stat-n">12</span> 토픽</span>
+        </div>
+    </header>
+
+    
+
+    <div class="main" >
+        <div class="left">
+            <div class="left-title">토픽 목록</div>
+            <div class="topic-list" id="topicList"></div>
+        </div>
+        <div class="right" id="rightPanel">
+            <div class="right-empty">
+                <div class="right-empty-icon">←</div>
+                <div>왼쪽 토픽을 선택하세요</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const D=[{"topic": "연말 취약계층", "count": 2, "articles": [{"title": "카카오페이·KT&G·한샘 등 연말 취약계층 나눔 활동 전개 - 한국면세뉴스", "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE13SUZ5VEw4bkI3Tnllc2JxNlp5bHZBVmRzX2ZFVl9GdzRmWGl1OGFRU1hqVVJhVmxUTXRWQnBWTDFJaTZUV2poMHk3SFFYMkhTQlZoRHFtNzVWZUtNbG5RLUIxTGF6NTVUVFE?oc=5", "source": "한국면세뉴스", "date": "2026-12-12 09:30", "origin": "구글뉴스"}, {"title": "카카오페이, 연말 맞아 ‘산타원정대’ 봉사활동…취약계층 아동 지원 - 더퍼블릭", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1xeFp6UWRFM0h0RDdPZkVhNXZjaEdpcnBoaktBR2RuTTZNTGNNTmJOOENZYlhQbUk0RUl1VUE5d1hBcG5JVzRtUFU2ZE96ZFRqc0Q5REpBNXRwd3ZwZzVidG5fcjBCcWNGcWpr0gFvQVVfeXFMTUtRczVCZTM4TEFESVpMV0tzd1JTTnlPMUI0MmVpSk5sTTB3eWtYR0FjS0NpOGgwazBlTWlKSjg5d2tjelFqb3o0QlE1M3gwaXFLY3UtVERXWXpkQVI5d0JyWTlTcmktelZucWp4dW1R?oc=5", "source": "더퍼블릭", "date": "2026-12-12 09:41", "origin": "구글뉴스"}]}, {"topic": "Blog Naver 네이버 블로그", "count": 2, "articles": [{"title": "[IT는 지금] 카카오, 온디바이스 옴니모달 AI 모델 공개 外 : 네이버 블로그 - Naver Blog", "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPV0NCOGg0S0NuWkR3Q1ZaeXJWTGRYUWVGN0EzYlFKcUx5MzZPeTdkVWN1dTZBVVZQUFVyVWlYOXBhZnlGd2tOMHV5WU1YaTdMUmdLcHBiR3VSYnZfUjRPbWcxV242eHhlbEVDOTJCc0NSaFdmeC1FSkk2cFhKOGt1UHo1TUo4cUNmaFdaQ0NMWQ?oc=5", "source": "Naver Blog", "date": "2026-12-12 15:14", "origin": "네이버"}, {"title": "손보도 70년대생 &#39;세대교체&#39;…재무·영업 거친 오병주 발탁 : 네이버 블로그 - Naver Blog", "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQXRVa1hxZzNzbUR4cjJHbWk4aE1JNWlSRllDQUE3SFJwSWRJMFdvQVRCalhzbGFzR1l4a1BNWnZCSm5HNFRySUtya3dfeHcyb0pQeTlWcEVyQkswXzJHQ0pya1h5R0c1Yi1uSlppSHpPY3htOGFkYTVOdnFueWM0NDFvWGo3VGZpWndoVGJTMA?oc=5", "source": "Naver Blog", "date": "2026-12-12 17:00", "origin": "네이버"}]}, {"topic": "CM PM 감리까지 네이버 상품전략부터", "count": 2, "articles": [{"title": "댓글 : (해외도시개발·투자노트19)상품전략부터 PM·CM·감리까지…해외도시개발 실행관리의 세계 - 네이버 프리미엄콘텐츠", "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQdVRuOXV4STViNTFIcXdrRGp6ZTJkTFZHQTBWSGNFQUJ6XzFjWlZUbkVSaVVxZFZjOGl1MDdlcEFITENmYlExZHdKV1h0R0hJWjh5Qzk2MG1FeVNzbndodXRWb0NuMHlySTR0b0FQSDlUUjJFcmhZeXlUS3MxRGtiLVV6MXdoYmo1NVE?oc=5", "source": "네이버 프리미엄콘텐츠", "date": "2026-12-12 08:50", "origin": "네이버"}, {"title": "(해외도시개발·투자노트19)상품전략부터 PM·CM·감리까지…해외도시개발 실행관리의 세계 - 네이버 프리미엄콘텐츠", "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPLUxEMmpoV0ctT0ZTYlBETTRUdmxITHdiUUxxbHRtcWFCYThES1RUUlpEeEtXWkdVV2Y2ellRWHczc2d2V2RXeUwyeG5mTmFvbUQwci1BM2EzWEhFUmJmTXFNYkVzNzh3NVhTZldhbFJMTm01ZjhCNkw0TGRJMDlUZ3ZpZ3lSTW10UW00?oc=5", "source": "네이버 프리미엄콘텐츠", "date": "2026-12-12 08:50", "origin": "네이버"}]}, {"topic": "장영근 카카오페이손해보험 대표", "count": 1, "articles": [{"title": "장영근 카카오페이손해보험 대표 - 전자신문", "link": "https://news.google.com/rss/articles/CBMilgVBVV95cUxNc3V6cllVMnhPa3RGVUtFUWpUVzk1Z2ZZNU1MV2ZlX09xdlZUcXNNbGNjUVVaWFBXUHFNQ3RWalJFa2ttYWZNSmtZWkdQejYwOS1HZTNTUGJMRFFuc3RGWGJZWndTeXRDUlJQc1dNdVV6NDJNWGtUeXhQYW1aUnBxMThvZHhiVFZuRjh3OEZ3OW1UYnpSSm9FRmdXbGFpOUlRR3F1NUUtVUdVbXBTNk12SWcyZk9mRUZLQ3NmNTlwZm1zeUVucVFoMWV0d0tVdFpqcUNNRHRFSlNoaXpCMkstNm02RkNyaUY4MG5ST3FicnFzQmU4VmFxMnowYUh2MFVRUXh5QjB2RlI1V2x6akxOclNMeHlJbmVzWG1mLU13Ukp0OGYyeV9JNkpuMVUtbXF1dFVYNnYzazVwbTdJazhPdW50cm5meGtSLThISEp0bGc5Z2w2WHQ5bE14Z3Z0aEd1d1hsVWp0Wkw3dTBNNWF4WWVkZ25qZ3dyYTh6NFRqeXp6OXJfRGZpb25BLUNxVzhHMVJqZzdLYkdaSjlITjdjbkQ1RTZaNTdKNVNOeXVXV2lCaGpvdkNJanZOU0xRWDI2bzJsOU9xWTVQY18xWGpySXpMRURqWEhWRW4yRmVWYlVYYUx0ay1WUmZreEk3RmdwVXNMUkk5UTdLLWw3QUpadllmdXpRZnA3eGY4TUM2bGhpV1RNZGZab3lxWWJnWFk2aUVJY2VPUHdCYjBlcDh3QTBXeWZ1eXRyWGQ4Mzlqc0VlendVR0pET180WUFNZ2NaWVZNcjBST0ZMdWhrUGVrel9OSnNIR2d3bWdUNmpUSHYwVmxuMl9UZXZEUnVab1BvTTVWM29wVEZvRE8tRVhNcDhWa1FnZw?oc=5", "source": "전자신문", "date": "2026-12-12 13:33", "origin": "구글뉴스"}]}, {"topic": "금감원의 칼춤 법원에서 제동", "count": 1, "articles": [{"title": "금감원의 칼춤 법원에서 제동 - 주간조선", "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9zbkxvSC00MzBJYUpmUWdBa0dGd3pyWmFvdWMyOVE4SXhsbVhSOXJpWERWZ1dyNG5KY0FPSkJneXBzOUdLNnkydjNRenBXNUpCeklQUl9xZG9VbkRHWV9uU2h3MTMtM3pSSy1V?oc=5", "source": "주간조선", "date": "2026-12-12 08:00", "origin": "구글뉴스"}]}, {"topic": "2차 공공기관 이전안 23일 전후 발표 전망…금감원·국책은행 서울 잔류 무게", "count": 1, "articles": [{"title": "2차 공공기관 이전안 23일 전후 발표 전망…금감원·국책은행 서울 잔류 무게 - 뉴스1", "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9saVJjbnBQV25Yb0lIWHRKTV8zbVZTdFB1dnVieC1QNHpBNGdQaWZNUHpucng4bEEzX3dvX0dFeXFzNEo0RE50WG1pajMzUHZhMzZMaENMZ2x6LVE?oc=5", "source": "뉴스1", "date": "2026-12-12 11:48", "origin": "구글뉴스"}]}, {"topic": "이번주 국내 주요 금융일정(12.13~12.20)", "count": 1, "articles": [{"title": "이번주 국내 주요 금융일정(12.13~12.20) - 뉴스핌", "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55bjNCYWtSdHVqV01oRndXRkhjaE9EekRhQmdFaHk1SjlVOFJkaHZrYVNqNy1OT0ltaGhCV2FZVnVOWDV5amlVYnFtZnVxOTZrcHJTLVNkWE1IOUc2?oc=5", "source": "뉴스핌", "date": "2026-12-12 17:00", "origin": "구글뉴스"}]}, {"topic": "거래소 지분 20% 상한에 기본법 제동⋯입법 골든타임 놓치나[e가상자산]", "count": 1, "articles": [{"title": "거래소 지분 20% 상한에 기본법 제동⋯입법 골든타임 놓치나[e가상자산] - 이투데이", "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5TN3o0amFkNGxsaTJGMTQ5Q3JOanR2VndxUjFVQWZiamJVMmVOTTNZLW56ZkpNZWZ3aHRiVzUtOUJ4dU9CVUJJV25kYWltTk9JM1JjSQ?oc=5", "source": "이투데이", "date": "2026-12-12 09:00", "origin": "구글뉴스"}]}, {"topic": "[다음주 경제] 11월 고용 성적표 나온다…물가지수도 개편", "count": 1, "articles": [{"title": "[다음주 경제] 11월 고용 성적표 나온다…물가지수도 개편 - 매일경제 마켓", "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0xWHk4eVBhcF9kQ0VTLXVVajZTZW95aUM1U2lIbDF2VW92bzdVYlViYnhXMGhxZ2xrSWMxX3JOSDlmT2hOeTZCWTBiWFE5S195M2c?oc=5", "source": "매일경제 마켓", "date": "2026-12-12 08:27", "origin": "구글뉴스"}]}, {"topic": "[한국경제의 미래] 신현송·최태원, AI 시대 한국경제의 성장과 혁신 방향 모색", "count": 1, "articles": [{"title": "[한국경제의 미래] 신현송·최태원, AI 시대 한국경제의 성장과 혁신 방향 모색 - 코리아포스트 한글판", "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBtRHc4cGNucDQ0bmdtX0Jrb2lJOEt0TTgtMGoxbVFfdF9lNWs5VkJ4cjQtc1FQTUh4UVB6VGJldkpTcG92UVd5MjcyNjh6SFZ2R0IyZU4xMzk5bVltNGFPUHh6aklGdGdqbl83RWFB?oc=5", "source": "코리아포스트 한글판", "date": "2026-12-12 14:15", "origin": "구글뉴스"}]}, {"topic": "최태원 금리 인상 질문에 신현송 “선제 대응으로 정책 여력 확보”", "count": 1, "articles": [{"title": "최태원 금리 인상 질문에 신현송 “선제 대응으로 정책 여력 확보” - 주간한국", "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IUENKVVFnOUFobHhIODMwSkJVZjUtZkRKTHctZ3ZENWVFYW1RNlZBV0pfbWlibWFfcTVTVUk2dEVSLUlRUl94TEJnYTJ1RzZkdjJrWkRtTVMzck91bXBhMUdKTkFfOVF4NzdMLWl3MFPSAXRBVV95cUxPS2FLemNEY2NaVnZSZjh4Yy1lWkRLTGxNWklkOHVaX1ZabF9pMU9jbHdvbDBJd2xDYy1oQUhXbFU1UDhqLWZobUk1SF85SlAxblVkTkRvandlb3ZGdEVSWDdJS09Xa1VUa3h6bG9DMVpScFhXcA?oc=5", "source": "주간한국", "date": "2026-12-12 13:43", "origin": "구글뉴스"}]}, {"topic": "포항 소상공인, G-토큰 도입되면 결제 즉시 대금 받는다", "count": 1, "articles": [{"title": "포항 소상공인, G-토큰 도입되면 결제 즉시 대금 받는다 - 경북신문", "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBfYURCTDBSNkFqWEluWXUyeU55NVhpZWs5Ulh6TGR4eHF5TFRCaFJ1SW9IREZ4SnpTQnhLVFBaNnVJSEZnZXJRSmlPdGI3THFiTVcwSkFwdnI?oc=5", "source": "경북신문", "date": "2026-12-12 13:15", "origin": "구글뉴스"}]}];
+const list=document.getElementById('topicList');
+D.forEach((g,i)=>{
+    const div=document.createElement('div');
+    div.className='topic-item';
+    div.onclick=()=>selectTopic(i);
+    div.id='topic-'+i;
+    const cc=g.count>=5?'hot':g.count>1?'multi':'single';
+    const src=[...new Set(g.articles.map(a=>a.source))].slice(0,3).join(' · ');
+    const tn=g.topic.length>45?g.topic.slice(0,45)+'…':g.topic;
+    div.innerHTML=`<span class="topic-count ${cc}">${g.count}</span>
+        <div class="topic-info"><div class="topic-name">${tn}</div>
+        <div class="topic-sources">${src}</div></div>`;
+    list.appendChild(div);
+});
+function selectTopic(idx){
+    document.querySelectorAll('.topic-item').forEach(el=>el.classList.remove('active'));
+    document.getElementById('topic-'+idx).classList.add('active');
+    const g=D[idx],panel=document.getElementById('rightPanel');
+    let h='';
+    g.articles.forEach(a=>{
+        h+=`<a href="${a.link}" target="_blank" rel="noopener" class="article-row">
+            <div class="a-meta"><span class="a-origin ${a.origin}">${a.origin}</span>
+            <span class="a-source">${a.source}</span><span class="a-date">${a.date}</span></div>
+            <div class="a-title">${a.title} <span class="a-arrow">↗</span></div></a>`;
+    });
+    panel.innerHTML=`<div class="right-header"><div class="right-topic">${g.topic}</div>
+        <div class="right-count">${g.count}건의 관련 기사</div></div>
+        <div class="article-list">${h}</div>`;
+}
+if(D.length>0)selectTopic(0);
+</script>
+</body>
+</html>
